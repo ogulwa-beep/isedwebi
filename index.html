@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/enquiry.css">
+<link rel="stylesheet" href="css/sprint02.css">
 </head>
 <body>
 
@@ -23,9 +25,9 @@
     <li><a href="#works">Works</a></li>
     <li><a href="#series">Series</a></li>
     <li><a href="#statement">Statement</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#catalogue">Catalogue</a></li><li><a href="#nana">Nana Isedwebi</a></li><li><a href="#contact">Contact</a></li>
   </ul>
-  <button class="nav-menu-btn" aria-label="Menu">
+  <button class="nav-menu-btn" aria-label="Menu" aria-controls="nav-drawer" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -36,6 +38,8 @@
   <a href="#works">Works</a>
   <a href="#series">Series</a>
   <a href="#statement">Statement</a>
+  <a href="#catalogue">Catalogue</a>
+  <a href="#nana">Nana Isedwebi</a>
   <a href="#contact">Contact</a>
 </div>
 
@@ -259,6 +263,8 @@
   </div>
 </section>
 
+<section id="catalogue"><div class="mvp-wrap"><h2>Artwork catalogue</h2><p>Explore the works. Availability and provenance details are subject to artist confirmation.</p><p id="catalogue-status" role="status">Loading catalogue…</p><div id="catalogue-list" class="mvp-cards"></div><noscript>See Selected Works above or contact the artist.</noscript></div></section>
+<section id="nana"><div class="mvp-wrap"><h2>Nana Isedwebi</h2><p>Explore art, patience and creative expression. Individuals, parents and educators can express interest in programmes, school partnerships and free learning materials.</p><form id="nana-form"><label for="nana-audience">I am registering interest as</label><select id="nana-audience" name="audience" required><option>Adult individual</option><option>Parent or guardian</option><option>School or educator</option></select><label for="nana-request">Request</label><select id="nana-request" name="request" required><option>Programme registration interest</option><option>Free learning materials</option><option>School workshop or partnership</option></select><label for="nana-name">Adult contact name</label><input id="nana-name" name="name" required maxlength="100" autocomplete="name"><label for="nana-school">School or organisation (optional)</label><input id="nana-school" name="school" maxlength="120"><p>Please do not provide children's names or personal information. This opens an email draft; your request is not submitted until you send it. Programme places and materials are subject to confirmation.</p><button type="submit">Prepare request email</button></form><p>Alternatively, <a href="mailto:ogulwa@gmail.com?subject=Nana%20Isedwebi">email Nana Isedwebi</a>.</p></div></section>
 <!-- CONTACT -->
 <section id="contact">
   <div class="contact-grid">
@@ -304,5 +310,7 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script defer src="js/enquiry.js"></script>
+<script defer src="js/catalogue.js"></script><script defer src="js/nana.js"></script>
 </body>
 </html>

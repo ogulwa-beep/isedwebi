@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ISE-LOERIE",
+    "title": "O.G. Loerie",
+    "medium": "Ballpoint on canvas",
+    "date": "2025-07",
+    "image": "images/loerie.jpg",
+    "alt": "O.G. Loerie",
+    "dimensions": null,
+    "availability": "Unconfirmed",
+    "provenanceStatus": "Pending artist review",
+    "price": null
+  },
+  {
+    "id": "ISE-HORNBILL",
+    "title": "Impangela yama Shing-Shing",
+    "medium": "Ballpoint",
+    "date": null,
+    "image": "images/hornbill.jpg",
+    "alt": "Impangela yama Shing-Shing",
+    "dimensions": null,
+    "availability": "Unconfirmed",
+    "provenanceStatus": "Pending artist review",
+    "price": null
+  },
+  {
+    "id": "ISE-DOLPHIN",
+    "title": "Chomi! Masiye E-Mall",
+    "medium": null,
+    "date": null,
+    "image": "images/dolphin.jpg",
+    "alt": "Chomi! Masiye E-Mall",
+    "dimensions": null,
+    "availability": "Unconfirmed",
+    "provenanceStatus": "Pending artist review",
+    "price": null
+  },
+  {
+    "id": "ISE-CRANE",
+    "title": "Blue Crane Study",
+    "medium": null,
+    "date": null,
+    "image": "images/crane.jpg",
+    "alt": "Blue Crane Study",
+    "dimensions": null,
+    "availability": "Unconfirmed",
+    "provenanceStatus": "Pending artist review",
+    "price": null
+  },
+  {
+    "id": "ISE-ELDER",
+    "title": "Untitled Elder",
+    "medium": null,
+    "date": null,
+    "image": "images/elder.jpg",
+    "alt": "Untitled Elder",
+    "dimensions": null,
+    "availability": "Unconfirmed",
+    "provenanceStatus": "Pending artist review",
+    "price": null
+  }
+]
