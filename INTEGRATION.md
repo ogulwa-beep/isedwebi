@@ -1,0 +1,2 @@
+# Sprint 01 integration
+The enquiry stylesheet and deferred script are linked in index.html. Existing email link remains the fallback. No backend, payment or analytics is enabled. Test email draft and delivery on actual devices before release. Review the draft PR before merging; main is not modified by this sprint.
