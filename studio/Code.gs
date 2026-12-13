@@ -14,7 +14,27 @@ HEADERS.Metrics.push('Labour rate ZAR/hour','Outcome status','Recorded date');
 HEADERS.Certificates=['Certificate ID','Artwork ID','Status','Draft file ID','Signed file ID','Signed SHA256','Date','Note'];
 function sheet(n){const s=SpreadsheetApp.getActiveSpreadsheet().getSheetByName(n);if(!s)throw Error('Run setupStudio first: '+n);return s;}
 function schema(s){return s.getRange(1,1,1,Math.max(s.getLastColumn(),1)).getDisplayValues()[0];}
-function setupStudio(){
+function checkStudioSetup(){
+ const ss=SpreadsheetApp.getActiveSpreadsheet(), issues=[];
+ if(ss.getSpreadsheetTimeZone()!=='Africa/Johannesburg'||Session.getScriptTimeZone()!=='Africa/Johannesburg')issues.push('Check both time zones');
+ Object.keys(HEADERS).forEach(n=>{
+   const s=ss.getSheetByName(n), expected=HEADERS[n];
+   if(!s||!s.getLastRow()){issues.push(n+' needs setup');return;}
+   const h=schema(s);
+   if(h.some((v,i)=>v!==expected[i]))issues.push(n+' header mismatch — stop and review');
+   else if(h.length<expected.length)issues.push(n+' needs setup');
+ });
+ const seen=new Set(), props=PropertiesService.getScriptProperties();
+ ['EXPORT_FOLDER_ID','CERT_FOLDER_ID','DRAFT_CERT_FOLDER_ID','EVIDENCE_FOLDER_ID'].forEach(k=>{
+   const id=props.getProperty(k);
+   if(!id||!/^[a-zA-Z0-9_-]+$/.test(id))issues.push('Check '+k);
+   else if(seen.has(id))issues.push('Repeated folder for '+k);
+   else seen.add(id);
+ });
+ SpreadsheetApp.getUi().alert(['Studio 04B.1',...(issues.length?issues:['Basic checks passed']),'Verify folder access and sharing separately.'].join('\n'));
+}
+function setupStudio(){return lockRun(migrateStudio_);}
+function migrateStudio_(){
  const ss=SpreadsheetApp.getActiveSpreadsheet();
  Object.keys(HEADERS).forEach(n=>{const s=ss.getSheetByName(n);if(!s||!s.getLastRow())return;const h=schema(s);const expected=HEADERS[n];if(h.length>expected.length||h.some((v,i)=>v!==expected[i]))throw Error('Unexpected headers in '+n+'; no migration performed');});
  Object.keys(HEADERS).forEach(n=>{let s=ss.getSheetByName(n);if(!s)s=ss.insertSheet(n);const h=HEADERS[n], used=s.getLastRow()?s.getLastColumn():0;if(s.getMaxColumns()<h.length)s.insertColumnsAfter(s.getMaxColumns(),h.length-s.getMaxColumns());if(used<h.length)s.getRange(1,used+1,1,h.length-used).setValues([h.slice(used)]);s.setFrozenRows(1);});
@@ -23,8 +43,8 @@ function rows(n){const s=sheet(n),h=schema(s);return s.getDataRange().getDisplay
 function put(n,r,k,v){const s=sheet(n),i=schema(s).indexOf(k);if(i<0)throw Error('Missing header '+k);s.getRange(r,i+1).setValue(v);}
 function selected(n){const s=SpreadsheetApp.getActiveSheet();if(s.getName()!==n||s.getActiveCell().getRow()<2)throw Error('Select a data row in '+n);const a=rows(n).find(r=>r._row===s.getActiveCell().getRow());if(!a)throw Error('Empty row');return a;}
 function prop(k){const v=PropertiesService.getScriptProperties().getProperty(k);if(!v)throw Error('Missing script property '+k);return v;}
-function lockRun(fn){const l=LockService.getDocumentLock();l.waitLock(30000);try{return fn();}finally{SpreadsheetApp.flush();l.releaseLock();}}
-function onOpen(){SpreadsheetApp.getUi().createMenu('Isedwebi Studio').addItem('Set up registers','setupStudio').addItem('Create artwork draft','newArtwork').addItem('Verify selected artwork','verifySelectedArtwork').addItem('Draft certificate for selected artwork','draftCertificate').addItem('Record signed certificate','recordSignedCertificate').addItem('Revoke selected certificate','revokeCertificate').addItem('Export approved catalogue','exportCatalogue').addItem('Create Nana intake form (closed)','createNanaForm').addItem('Reconcile Nana responses','reconcileNana').addItem('Recalculate selected metrics row','calculateMetrics').addItem('Run self-tests','selfTests').addToUi();}
+function lockRun(fn){const l=LockService.getDocumentLock();l.waitLock(30000);try{return fn();}finally{try{SpreadsheetApp.flush();}finally{l.releaseLock();}}}
+function onOpen(){SpreadsheetApp.getUi().createMenu('Isedwebi Studio').addItem('04B.1 — Check setup','checkStudioSetup').addSeparator().addItem('Set up registers','setupStudio').addItem('Create artwork draft','newArtwork').addItem('Verify selected artwork','verifySelectedArtwork').addItem('Draft certificate for selected artwork','draftCertificate').addItem('Record signed certificate','recordSignedCertificate').addItem('Revoke selected certificate','revokeCertificate').addItem('Export approved catalogue','exportCatalogue').addItem('Create Nana intake form (closed)','createNanaForm').addItem('Reconcile Nana responses','reconcileNana').addItem('Recalculate selected metrics row','calculateMetrics').addItem('Run self-tests','selfTests').addToUi();}
 function newArtwork(){const h=HEADERS.Artworks;const a={ID:'ISE-'+Utilities.getUuid(),Artist:'Odwa Isedwebi',Review:'Draft','Publication review':'Draft'};sheet('Artworks').appendRow(h.map(k=>a[k]||''));}
 function fileInFolder(id,folderId){const f=DriveApp.getFileById(id);const p=f.getParents();while(p.hasNext())if(p.next().getId()===folderId)return f;throw Error('File outside configured restricted folder');}
 function hashFile(f){return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,f.getBlob().getBytes()).map(b=>('0'+(b&255).toString(16)).slice(-2)).join('');}
